@@ -1,0 +1,155 @@
+/* Bloodcourt • original T3 Code theme
+   Theme roles handle controls, terminal colors and text. These accents are decorative. */
+@media (forced-colors: none) {
+  :root {
+    --bc-canvas: #f7eee5;
+    --bc-veil: 251 244 235;
+    --bc-highlights: #fff;
+    --bc-left: .94;
+    --bc-center: .93;
+    --bc-edge: .82;
+    --bc-fade: .9;
+    --bc-gold: #82511f;
+    --bc-ruby: #921e3e;
+    --bc-rule: #ad77584f;
+    --bc-wire: #96643b99;
+    --bc-trim: #9c204031;
+    --bc-glass: #fff9f1fa;
+    --bc-halo: #a02b4317;
+    --bc-shade: #6b363114;
+    --bc-scroll: #b38a8b;
+    --bc-selection: #efbccc;
+    --bc-selected-text: #361423;
+  }
+  .dark {
+    --bc-canvas: #100d14;
+    --bc-veil: 15 12 20;
+    --bc-highlights: #a43642;
+    --bc-left: .55;
+    --bc-center: .56;
+    --bc-edge: .08;
+    --bc-fade: .64;
+    --bc-gold: #f2cc95;
+    --bc-ruby: #ff8c9e;
+    --bc-rule: #db996e47;
+    --bc-wire: #f1b98099;
+    --bc-trim: #ef66852e;
+    --bc-glass: #211722f7;
+    --bc-halo: #b6194326;
+    --bc-shade: #06030955;
+    --bc-scroll: #784354;
+    --bc-selection: #763048;
+    --bc-selected-text: #fff2e8;
+  }
+
+  /* The moon stays on the right as a split pane changes aspect ratio.
+     The middle veil follows the reading column. A darken layer limits bright
+     torchlight in this area while leaving the shadows alone. */
+  [data-workspace-area="conversation"] {
+    background-color: var(--bc-canvas) !important;
+    background-image:
+      linear-gradient(90deg,
+        rgb(var(--bc-veil) / var(--bc-left)),
+        rgb(var(--bc-veil) / var(--bc-center)) calc(50% + 24rem),
+        rgb(var(--bc-veil) / var(--bc-edge)) calc(50% + 31rem)),
+      linear-gradient(0deg, rgb(var(--bc-veil) / var(--bc-fade)), transparent 38%),
+      linear-gradient(90deg, var(--bc-highlights) calc(50% + 24rem), #fff calc(50% + 31rem)),
+      var(--theme-background-image, none) !important;
+    background-blend-mode: normal, normal, darken, normal !important;
+    background-position: center, center, center, 87% 16% !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+  }
+  .dark [data-workspace-area="conversation"]:not(:has([data-timeline-row-kind])) {
+    --bc-highlights: #fff;
+    --bc-left: .22;
+    --bc-center: .16;
+    --bc-edge: .035;
+    --bc-fade: .37;
+  }
+  .messages-timeline-scroll {
+    background-color: transparent !important;
+  }
+  [data-slot="sidebar-inner"] {
+    background-image:
+      radial-gradient(ellipse 120% 22rem at 0% 0%, var(--bc-halo), transparent),
+      linear-gradient(180deg, transparent 60%, var(--bc-shade)) !important;
+    box-shadow: inset -1px 0 var(--bc-rule);
+  }
+  [data-chat-header] {
+    background-image: linear-gradient(105deg, var(--bc-halo), transparent 55%) !important;
+    box-shadow: inset 0 -1px var(--bc-rule);
+  }
+  [data-thread-item]:is([aria-current="page"],[aria-selected="true"]) {
+    box-shadow: inset 2px 0 var(--bc-ruby);
+  }
+  [data-user-message-bubble] {
+    background-image: linear-gradient(120deg, var(--bc-halo), transparent 70%) !important;
+    box-shadow: inset 0 0 0 1px var(--bc-trim), 0 4px 18px var(--bc-shade);
+  }
+
+  /* Only display headings borrow book type. Prose and code retain the user's fonts. */
+  .chat-markdown :is(h1,h2) {
+    font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    letter-spacing: .012em;
+    color: var(--bc-gold);
+  }
+  .chat-markdown code:not(pre code, .chat-markdown-codeblock code) {
+    color: var(--bc-ruby);
+  }
+  .chat-markdown blockquote { border-inline-start-color: var(--bc-wire); }
+  .chat-markdown hr {
+    border: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--bc-wire), transparent);
+  }
+  .chat-markdown-codeblock {
+    box-shadow: 0 0 0 1px var(--bc-rule), 0 6px 20px var(--bc-shade);
+  }
+  [data-thread-terminal-drawer] { box-shadow: 0 -1px var(--bc-rule); }
+
+  /* The small winged garnet is drawn entirely in CSS and never receives input. */
+  [data-slot="composer-host"] {
+    position: relative;
+    background-color: var(--bc-glass) !important;
+    background-image:
+      linear-gradient(90deg, transparent 4%, var(--bc-wire) 47%, var(--bc-wire) 53%, transparent 96%),
+      radial-gradient(ellipse 70% 100% at 50% 0%, var(--bc-halo), transparent) !important;
+    background-size: 100% 1px, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    box-shadow: inset 0 0 0 1px var(--bc-rule), 0 8px 30px var(--bc-shade) !important;
+  }
+  [data-slot="composer-host"]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(94px, 28%);
+    height: 11px;
+    background: linear-gradient(90deg,
+      #9e5d40 0%, #fed194 25%, #b77953 41%, #ffdfac 45%,
+      #8f102b 45%, #ff5b71 49%, #ff9e97 50%, #bd1737 50%, #640d2b 55%,
+      #ffdfac 55%, #b77953 59%, #fed194 75%, #9e5d40);
+    clip-path: polygon(0 0, 34% 12%, 43% 46%, 40% 0, 46% 12%, 50% 0,
+      54% 12%, 60% 0, 57% 46%, 66% 12%, 100% 0, 83% 29%, 72% 31%,
+      60% 70%, 68% 55%, 76% 52%, 64% 85%, 57% 76%, 54% 51%, 50% 100%,
+      46% 51%, 43% 76%, 36% 85%, 24% 52%, 32% 55%, 40% 70%, 28% 31%, 17% 29%);
+  }
+  [data-slot="composer-host"]:focus-within {
+    box-shadow: inset 0 0 0 1px var(--bc-wire), 0 0 0 2px var(--bc-trim),
+      0 8px 32px var(--bc-shade), 0 0 22px var(--bc-halo) !important;
+  }
+  .composer-tiptap { caret-color: var(--bc-ruby); }
+  [data-slot="scroll-area-thumb"] { background-color: var(--bc-scroll); }
+  :is(.chat-markdown, .composer-tiptap, [data-user-message-bubble]) ::selection,
+  :is(.chat-markdown, .composer-tiptap, [data-user-message-bubble])::selection {
+    background: var(--bc-selection);
+    color: var(--bc-selected-text);
+  }
+}
+@media (prefers-contrast: more) {
+  [data-workspace-area="conversation"] { background-image: none !important; }
+}

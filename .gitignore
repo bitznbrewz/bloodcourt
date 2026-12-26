@@ -1,0 +1,8 @@
+# Publish only the reviewed theme files and documentation.
+# Add a new entry here before tracking another file.
+/*
+!/.gitignore
+!/README.md
+!/bloodcourt.css
+!/bloodcourt.json
+!/bloodcourt.webp
